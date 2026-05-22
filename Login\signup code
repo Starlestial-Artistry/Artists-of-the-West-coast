@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Art Auth</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#0f0f14;
+      color:white;
+      overflow:hidden;
+    }
+
+    .background{
+      position:absolute;
+      width:100%;
+      height:100%;
+      background:linear-gradient(135deg,#111827,#1f2937,#0f172a);
+      z-index:-1;
+    }
+
+    .container{
+      width:400px;
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:40px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:30px;
+    }
+
+    .title h1{
+      font-size:32px;
+      margin-bottom:10px;
+    }
+
+    .title p{
+      color:#aaa;
+    }
+
+    .tabs{
+      display:flex;
+      margin-bottom:30px;
+      background:#1e293b;
+      border-radius:10px;
+      overflow:hidden;
+    }
+
+    .tab{
+      flex:1;
+      padding:14px;
+      text-align:center;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .tab.active{
+      background:#6366f1;
+      font-weight:bold;
+    }
+
+    form{
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .input-group{
+      display:flex;
+      flex-direction:column;
+    }
+
+    .input-group label{
+      margin-bottom:8px;
+      font-size:14px;
+      color:#ccc;
+    }
+
+    .input-group input{
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      background:#111827;
+      color:white;
+      outline:none;
+      border:1px solid transparent;
+      transition:0.3s;
+    }
+
+    .input-group input:focus{
+      border:1px solid #6366f1;
+    }
+
+    .btn{
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background:#6366f1;
+      color:white;
+      font-size:16px;
+      cursor:pointer;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      background:#4f46e5;
+      transform:translateY(-2px);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .footer{
+      margin-top:20px;
+      text-align:center;
+      color:#888;
+      font-size:14px;
+    }
+
+    .success-message{
+      margin-top:20px;
+      padding:12px;
+      background:#14532d;
+      border:1px solid #22c55e;
+      border-radius:10px;
+      text-align:center;
+      display:none;
+    }
+
+    @media(max-width:450px){
+      .container{
+        width:90%;
+        padding:30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+  <div class="title">
+    <h1>ArtSpace</h1>
+    <p>Create • Share • Inspire</p>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" id="loginTab">Login</div>
+    <div class="tab" id="signupTab">Sign Up</div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form id="loginForm">
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter your password" required>
+    </div>
+
+    <button class="btn" type="submit">Login</button>
+
+  </form>
+
+  <!-- SIGNUP FORM -->
+  <form id="signupForm" class="hidden">
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="signupUsername" placeholder="Choose a username" required>
+    </div>
+
+    <div class="input-group">
+      <label>Email</label>
+      <input type="email" id="signupEmail" placeholder="Enter your email" required>
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="signupPassword" placeholder="Create a password" required>
+    </div>
+
+    <button class="btn" type="submit">Create Account</button>
+
+  </form>
+
+  <div class="success-message" id="messageBox">
+    Success!
+  </div>
+
+  <div class="footer">
+    Your creative universe starts here.
+  </div>
+
+</div>
+
+<script>
+
+  const loginTab = document.getElementById("loginTab");
+  const signupTab = document.getElementById("signupTab");
+
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+
+  const messageBox = document.getElementById("messageBox");
+
+  // SWITCH TABS
+  loginTab.addEventListener("click", () => {
+
+    loginTab.classList.add("active");
+    signupTab.classList.remove("active");
+
+    loginForm.classList.remove("hidden");
+    signupForm.classList.add("hidden");
+
+  });
+
+  signupTab.addEventListener("click", () => {
+
+    signupTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    signupForm.classList.remove("hidden");
+    loginForm.classList.add("hidden");
+
+  });
+
+  // LOGIN
+  loginForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+
+    if(email && password){
+
+      showMessage("Logged in successfully!");
+
+      console.log("LOGIN:", {
+        email,
+        password
+      });
+
+    }
+
+  });
+
+  // SIGNUP
+  signupForm.addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const username = document.getElementById("signupUsername").value;
+    const email = document.getElementById("signupEmail").value;
+    const password = document.getElementById("signupPassword").value;
+
+    if(username && email && password){
+
+      showMessage("Account created successfully!");
+
+      console.log("SIGNUP:", {
+        username,
+        email,
+        password
+      });
+
+    }
+
+  });
+
+  function showMessage(message){
+
+    messageBox.style.display = "block";
+    messageBox.textContent = message;
+
+    setTimeout(() => {
+      messageBox.style.display = "none";
+    }, 3000);
+
+  }
+
+</script>
+
+</body>
+</html>
+
